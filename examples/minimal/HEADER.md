@@ -17,7 +17,8 @@
 The smallest valid call: one GitHub repository deploying custom detections, with Defender's default
 deployment scope and identity. The repository URL and the token come in as variables, and with
 none given the example connects nothing, so it applies anywhere. Destroying it disconnects the
-repository and leaves the content it deployed. Needs Microsoft Graph's `Repository.ReadWrite.All`,
-and a fine-grained token for the repository, which is kept in state: give it a short expiry.
+repository and leaves the content it deployed. Needs a signed-in person with
+Microsoft Graph's delegated `Repository.ReadWrite.All`, and a fine-grained token for the repository,
+which is kept in state: give it a short expiry.
 
 [![Terraform Registry](https://img.shields.io/badge/registry-libre--devops-7B42BC?logo=terraform&logoColor=white)](https://registry.terraform.io/namespaces/libre-devops)

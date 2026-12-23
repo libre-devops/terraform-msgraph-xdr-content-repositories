@@ -123,9 +123,11 @@ days.
   and may change. The plan-time tests prove what the module sends; they cannot prove what Graph
   accepts. Connect a test repository in a test tenant first, and open an issue with anything Graph
   refuses.
-- **Permissions:** Microsoft Graph's `Repository.ReadWrite.All` (delegated or application), as
-  Graph's reference gives it. Microsoft's Defender guide asks for the Global Administrator role for
-  the first setup and an account in the home tenant, not a guest.
+- **Permissions:** Microsoft Graph's `Repository.ReadWrite.All`, which exists only as a delegated
+  permission: Terraform has to run as a signed-in person, through an app registration that has it.
+  A pipeline that signs in as an application cannot use this module, although Graph's reference
+  lists an application permission too. Microsoft's Defender guide asks for the Global Administrator
+  role for the first setup and an account in the home tenant, not a guest.
 - **GitHub:** Collaborator access to the repository, GitHub Actions enabled, and the
   [Azure-Sentinel](https://github.com/apps/azure-sentinel) app installed on it so Defender can show
   how deployments went. Install the app before connecting; if you install it after, set or change
