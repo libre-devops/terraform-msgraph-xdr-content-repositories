@@ -31,7 +31,7 @@ resource "msgraph_resource_action" "connect" {
     id = "id"
   }
 
-  retry = var.retry_error_message_regex == null ? null : { error_message_regex = var.retry_error_message_regex }
+  retry = local.retry
 
   timeouts {
     create = var.timeouts.create
@@ -71,7 +71,7 @@ data "msgraph_resource" "connection" {
     workload_identity_federation = "value[0].workloadIdentityFederation"
   }
 
-  retry = var.retry_error_message_regex == null ? null : { error_message_regex = var.retry_error_message_regex }
+  retry = local.retry
 
   timeouts {
     read = var.timeouts.read
@@ -95,7 +95,7 @@ resource "msgraph_resource_action" "modify" {
   api_version  = var.api_version
   body         = local.modify_bodies[each.key]
 
-  retry = var.retry_error_message_regex == null ? null : { error_message_regex = var.retry_error_message_regex }
+  retry = local.retry
 
   timeouts {
     create = var.timeouts.create
@@ -128,7 +128,7 @@ resource "msgraph_resource_action" "refresh" {
   api_version  = var.api_version
   body         = { accessCredential = local.credentials[each.key] }
 
-  retry = var.retry_error_message_regex == null ? null : { error_message_regex = var.retry_error_message_regex }
+  retry = local.retry
 
   timeouts {
     create = var.timeouts.create
@@ -161,7 +161,7 @@ resource "msgraph_resource_action" "disconnect" {
   # removes the connection and leaves the repository as it is.
   body = local.has_token[each.key] ? { accessCredential = local.credentials[each.key] } : null
 
-  retry = var.retry_error_message_regex == null ? null : { error_message_regex = var.retry_error_message_regex }
+  retry = local.retry
 
   timeouts {
     create = var.timeouts.create
